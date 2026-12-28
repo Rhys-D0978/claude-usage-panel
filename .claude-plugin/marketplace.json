@@ -1,0 +1,11 @@
+{
+  "name": "claude-usage-panel",
+  "owner": { "name": "Rhys-D0978" },
+  "plugins": [
+    {
+      "name": "usage-panel",
+      "source": "./",
+      "description": "Your 5-hour usage left of the message box, and when to start a new chat on the right"
+    }
+  ]
+}
