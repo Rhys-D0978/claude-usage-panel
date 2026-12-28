@@ -2,6 +2,8 @@
 
 A small mod that fills the empty space on each side of the message box in the Claude desktop app's Code tab.
 
+![The 5-hour limit meter on the left of the message box and the new chat meter on the right](images/usage-panel.png)
+
 - **Left:** how much of your 5-hour limit you've used, and how long until it resets when there's room to show it.
 - **Right:** how close this chat is to being big enough that a new one makes sense.
 
