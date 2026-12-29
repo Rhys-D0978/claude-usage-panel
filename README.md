@@ -15,6 +15,12 @@
 | --- | --- |
 | Tracks your usage. If Claude provides a reset time and there’s room, you’ll also see a countdown. | Uses the token count and remaining context to suggest when to start a fresh chat. |
 
+## Where it works
+
+**Claude Code only.** It doesn’t show in normal chats or Projects on claude.ai or in the desktop app.
+
+**Why:** this is a Claude Code mod. Its code runs inside a Claude Code session, reads that session’s usage figures and draws beside its message box. Normal chats and Projects don’t run Claude Code mods, so there’s nothing there to draw the meters. To check your limits from those, open **Settings → Usage** on claude.ai.
+
 ## Install
 
 Run this in your terminal with Claude Code installed.
@@ -23,7 +29,7 @@ Run this in your terminal with Claude Code installed.
 claude plugin install usage-panel --marketplace Rhys-D0978/claude-usage-panel
 ```
 
-Press `y` to add the marketplace. Choose **User** to enable the panel across chats, then **open a new chat**.
+Press `y` to add the marketplace. Choose **User** to enable the panel across Claude Code chats, then **open a new chat**.
 
 <details>
 <summary><strong>Install from the desktop app or inside Claude Code</strong></summary>
