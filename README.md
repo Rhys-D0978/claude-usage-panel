@@ -1,55 +1,80 @@
-# Usage panel for Claude Code
+<h1 align="center">Usage Panel for Claude Code</h1>
 
-A small mod that fills the empty space on each side of the message box in the Claude desktop app's Code tab.
+<p align="center">See how much of your five-hour limit you’ve used and when to start a fresh chat.</p>
 
-![The 5-hour limit meter on the left of the message box and the new chat meter on the right](images/usage-panel.png)
+<p align="center">
+  <a href="#install"><strong>Install</strong></a> &nbsp;·&nbsp;
+  <a href="#read-the-meters">Read the meters</a> &nbsp;·&nbsp;
+  <a href="#compatibility">Compatibility</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Rhys-D0978/claude-usage-panel/releases">Releases</a>
+</p>
 
-- **Left:** how much of your 5-hour limit you've used, and how long until it resets when there's room to show it.
-- **Right:** how close this chat is to being big enough that a new one makes sense.
+![Claude Code prompt with a usage meter on the left and a new chat meter on the right](images/usage-panel.png)
 
-It uses the chat's size in tokens, and how full its context window is, to suggest when to start a new one.
+| Left · 5-hour limit | Right · New chat? |
+| --- | --- |
+| Tracks your usage. If Claude provides a reset time and there’s room, you’ll also see a countdown. | Uses the token count and remaining context to suggest when to start a fresh chat. |
 
 ## Install
 
-In a terminal:
+Run this in your terminal with Claude Code installed.
 
-```
+```sh
 claude plugin install usage-panel --marketplace Rhys-D0978/claude-usage-panel
 ```
 
-Or at the prompt of a Claude Code terminal session:
+Press `y` to add the marketplace. Choose **User** to enable the panel across chats, then **open a new chat**.
 
-```
+<details>
+<summary><strong>Install from the desktop app or inside Claude Code</strong></summary>
+
+**Desktop** — In the Code tab, click **+ → Plugins → Add marketplace**. Enter `Rhys-D0978/claude-usage-panel` and select **Add plugin**.
+
+**Claude Code session** — Enter this at the prompt.
+
+```text
 /plugin install usage-panel --marketplace Rhys-D0978/claude-usage-panel
 ```
 
-Type `y` to add the marketplace, then choose the user scope to have it in every chat.
+Confirm the marketplace, choose your scope and open a new chat.
 
-In the desktop app: click **+** next to the message box, then **Plugins**, **Add marketplace**, enter `Rhys-D0978/claude-usage-panel`, then **Add plugin**.
+</details>
 
-Open a new chat to see it.
+## Read the meters
 
-## When it suggests a new chat
+The two percentages measure different things. **30% on the left** means you've used 30% of your five-hour allowance. **100% on the right** means the chat has reached the suggested point to start a new one. You can keep going, and the right meter can pass 100%.
 
-| It says | When the chat reaches |
-| --- | --- |
-| Plenty of room | Anything smaller |
-| Start one soon | 100,000 tokens, or 50% of its context window |
-| Start one now | 200,000 tokens, or 75% of its context window |
+| New chat? | Tokens | Context used |
+| --- | ---: | ---: |
+| Plenty of room | Below 100,000 | Below 50% |
+| Start one soon | 100,000+ | 50%+ |
+| Start one now | 200,000+ | 75%+ |
 
-The right-hand percentage reaches 100% at 200,000 tokens or 75% of the context window, whichever comes first, and can go past it. A pop-up also appears when a chat gets there. It can appear again if the chat shrinks and then grows back. To change the limits, edit `SOON` and `NOW` at the top of `hooks/register.tsx`.
+Whichever measure reaches a threshold first triggers the advice. For example, a chat with 80,000 tokens and 60% of its context used already shows **Start one soon**.
 
-## Good to know
+A pop-up appears when the advice changes to **Start one now**. It can appear again if the chat shrinks and crosses the threshold again. To customise the thresholds, edit `SOON` and `NOW` in [hooks/register.tsx](hooks/register.tsx).
 
-- Built and tested on Windows with Claude Code 2.1.358. Other versions and systems are untested, and a Claude update could move or break it.
-- It hides when the window is too narrow.
-- In a terminal, both meters are stacked to the right of the prompt.
-- It uses the usage figures Claude Code already has, plus the time and the window size. It sends nothing anywhere and doesn't read your messages or files.
-- This is an unofficial mod, not made or endorsed by Anthropic.
+## Compatibility
 
-## Turn it off or remove it
+- **Desktop** — The meters sit on either side of the message box in the Code tab. If they're missing, try making the window wider.
+- **Terminal** — Both meters stack to the right of the prompt.
+- **Tested on** Windows with Claude Code 2.1.358. Other setups are untested. Claude updates may affect the layout or break the mod.
 
-```
+**Privacy** — The panel uses Claude Code's usage figures, the time and the window size. It never reads your messages or files. All processing stays local. This is an unofficial mod, independent of Anthropic.
+
+<details>
+<summary><strong>Disable or uninstall</strong></summary>
+
+To turn the panel off, run
+
+```sh
 claude plugin disable usage-panel@claude-usage-panel
+```
+
+To remove it, run
+
+```sh
 claude plugin uninstall usage-panel@claude-usage-panel
 ```
+
+</details>
